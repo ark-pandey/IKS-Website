@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Foundations of Indian Philosophy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+/* =============================================
+   CSS VARIABLES & THEME
+============================================= */
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF9A3C;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --indigo: #1A0A3B;
+  --indigo-mid: #2D1B69;
+  --lotus: #C94B7A;
+  --lotus-light: #E8709A;
+  --jade: #2ECC71;
+  --sky: #5DADE2;
+  --cream: #FFF8EE;
+  --parchment: #F5E6C8;
+
+  --bg: #0A0414;
+  --bg2: #120820;
+  --bg3: #1A1030;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.08);
+  --border: rgba(212,175,55,0.2);
+  --text: #F0E8D8;
+  --text-muted: rgba(240,232,216,0.55);
+  --text-dim: rgba(240,232,216,0.3);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --glow-saffron: 0 0 40px rgba(255,107,0,0.3);
+  --glow-gold: 0 0 40px rgba(212,175,55,0.25);
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="light"] {
+  --bg: #FFF8EE;
+  --bg2: #FFF0D9;
+  --bg3: #FFE8C4;
+  --surface: rgba(26,10,59,0.05);
+  --surface2: rgba(26,10,59,0.1);
+  --border: rgba(212,175,55,0.35);
+  --text: #1A0A3B;
+  --text-muted: rgba(26,10,59,0.6);
+  --text-dim: rgba(26,10,59,0.35);
+}
+
+/* =============================================
+   RESET & BASE
+============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.75;
+  font-size: 1.1rem;
+  transition: background 0.4s, color 0.4s;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--saffron); text-decoration: none; }
+a:hover { color: var(--gold); }
+::selection { background: var(--saffron); color: white; }
+
+/* =============================================
+   SCROLL PROGRESS BAR
+============================================= */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold), var(--lotus));
+  z-index: 9999; width: 0%; transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--saffron);
+}
+
+/* =============================================
+   LOADER
+============================================= */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99999; flex-direction: column; gap: 24px;
+}
+.loader-om {
+  font-size: 5rem;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: loader-pulse 1.5s ease-in-out infinite;
+  font-family: var(--font-display);
+}
+.loader-bar {
+  width: 200px; height: 2px;
+  background: var(--border);
+  border-radius: 99px; overflow: hidden;
+}
+.loader-bar-inner {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  animation: loader-fill 2s ease forwards;
+}
+@keyframes loader-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.05)} }
+@keyframes loader-fill { to { width: 100%; } }
+.loader-text {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   NAVBAR
+============================================= */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 2rem;
+  background: rgba(10,4,20,0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+[data-theme="light"] nav { background: rgba(255,248,238,0.85); }
+.nav-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-muted);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+#theme-toggle {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); padding: 6px 14px;
+  border-radius: 99px; cursor: pointer;
+  font-size: 0.85rem; transition: var(--transition);
+}
+#theme-toggle:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+
+/* =============================================
+   HERO SECTION
+============================================= */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 120px 2rem 80px;
+  text-align: center;
+}
+#hero-canvas {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+}
+.glow-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  animation: float1 8s ease-in-out infinite;
+}
+.glow-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,75,122,0.12) 0%, transparent 70%);
+  bottom: -50px; right: -50px;
+  animation: float2 10s ease-in-out infinite;
+}
+.glow-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: float3 12s ease-in-out infinite;
+}
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,-40px)} }
+@keyframes float3 { 0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-48%,-52%)} }
+
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--saffron);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease both;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s 0.15s ease both;
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--gold) 40%, var(--lotus-light) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--text-muted); margin-bottom: 0.75rem;
+  font-style: italic;
+  animation: fadeInUp 0.8s 0.25s ease both;
+}
+.hero-sanskrit {
+  font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--gold); margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s 0.35s ease both;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: linear-gradient(135deg, var(--saffron), var(--lotus));
+  color: white; padding: 16px 40px; border-radius: 99px;
+  font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; border: none; cursor: pointer;
+  box-shadow: 0 0 40px rgba(255,107,0,0.4);
+  transition: var(--transition);
+  animation: fadeInUp 0.8s 0.45s ease both;
+}
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 60px rgba(255,107,0,0.6);
+  color: white;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-dim); font-family: var(--font-mono); font-size: 0.7rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* =============================================
+   SECTION COMMONS
+============================================= */
+section { padding: 100px 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--saffron);
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 12px;
+}
+.section-label::after {
+  content: ''; flex: 1; max-width: 60px; height: 1px;
+  background: var(--saffron);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.section-lead {
+  font-size: 1.2rem; color: var(--text-muted);
+  max-width: 700px; line-height: 1.8;
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.glass-card:hover {
+  background: var(--surface2);
+  border-color: rgba(212,175,55,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.divider {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  border-radius: 99px; margin: 2rem 0;
+}
+
+/* =============================================
+   SCROLL ANIMATIONS
+============================================= */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* =============================================
+   INTRO SECTION
+============================================= */
+#intro { background: var(--bg2); }
+.intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start; margin-top: 3rem;
+}
+.concept-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.concept-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: var(--transition);
+}
+.concept-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent, var(--saffron));
+}
+.concept-card:hover { transform: translateY(-4px); background: var(--surface2); }
+.concept-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.concept-card h4 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.5rem; color: var(--gold);
+}
+.concept-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+.darshana-box {
+  background: linear-gradient(135deg, rgba(255,107,0,0.08), rgba(212,175,55,0.08));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2rem;
+}
+.darshana-box .sanskrit-quote {
+  font-family: var(--font-display); font-size: 1.4rem;
+  color: var(--gold); margin: 1rem 0; line-height: 1.6;
+}
+.darshana-box .translation {
+  font-style: italic; color: var(--text-muted); font-size: 0.95rem;
+}
+
+/* =============================================
+   TIMELINE SECTION
+============================================= */
+#timeline { background: var(--bg); }
+.timeline-container { position: relative; margin-top: 3rem; }
+.timeline-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--saffron), var(--gold), var(--lotus), transparent);
+  transform: translateX(-50%);
+}
+.timeline-items { display: flex; flex-direction: column; gap: 3rem; position: relative; }
+.timeline-item {
+  display: flex; gap: 3rem; align-items: flex-start;
+  position: relative;
+}
+.timeline-item:nth-child(even) { flex-direction: row-reverse; }
+.timeline-content {
+  flex: 1;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  position: relative; transition: var(--transition);
+}
+.timeline-content:hover { border-color: var(--gold); transform: translateY(-3px); }
+.timeline-dot {
+  position: absolute; left: 50%; top: 1.5rem;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--saffron); border: 3px solid var(--bg);
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px var(--saffron);
+}
+.timeline-item:nth-child(2) .timeline-dot { background: var(--gold); box-shadow: 0 0 15px var(--gold); }
+.timeline-item:nth-child(3) .timeline-dot { background: var(--lotus); box-shadow: 0 0 15px var(--lotus); }
+.timeline-item:nth-child(4) .timeline-dot { background: var(--sky); box-shadow: 0 0 15px var(--sky); }
+.timeline-spacer { flex: 1; }
+.timeline-date {
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em;
+  color: var(--saffron); margin-bottom: 0.5rem;
+}
+.timeline-content h3 {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 0.75rem; color: var(--gold);
+}
+.timeline-content p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+
+/* =============================================
+   CLASSIFICATION SECTION
+============================================= */
+#classification { background: var(--bg2); }
+.class-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+}
+.class-card {
+  border-radius: var(--radius); padding: 2rem;
+  border: 1px solid; transition: var(--transition);
+}
+.class-card.astika {
+  background: linear-gradient(135deg, rgba(212,175,55,0.06), rgba(255,107,0,0.06));
+  border-color: rgba(212,175,55,0.3);
+}
+.class-card.nastika {
+  background: linear-gradient(135deg, rgba(93,173,226,0.06), rgba(46,204,113,0.06));
+  border-color: rgba(93,173,226,0.3);
+}
+.class-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.class-card h3 {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.class-card.astika h3 { color: var(--gold); }
+.class-card.nastika h3 { color: var(--sky); }
+.class-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 1rem;
+}
+.astika .class-badge { background: rgba(212,175,55,0.15); color: var(--gold); }
+.nastika .class-badge { background: rgba(93,173,226,0.15); color: var(--sky); }
+.class-schools {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
+}
+.school-pill {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 99px; padding: 4px 14px;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.school-pill.highlight {
+  background: linear-gradient(135deg, var(--saffron), var(--lotus));
+  color: white; border-color: transparent;
+  font-weight: 600;
+}
+
+/* =============================================
+   PHILOSOPHY TABS
+============================================= */
+#philosophies { background: var(--bg); }
+.philo-tabs {
+  display: flex; gap: 0; margin-top: 3rem;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+}
+.philo-tab {
+  padding: 1rem 2rem; cursor: pointer;
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+  border: none; background: none; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; white-space: nowrap;
+  transition: var(--transition);
+}
+.philo-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.philo-tab:hover:not(.active) { color: var(--text); }
+
+.philo-panels { margin-top: 0; }
+.philo-panel { display: none; padding: 3rem 0; animation: tabFadeIn 0.4s ease; }
+.philo-panel.active { display: block; }
+@keyframes tabFadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.philo-hero-banner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  align-items: center; margin-bottom: 3rem;
+}
+.philo-meta { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0; }
+.meta-row {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 1rem;
+}
+.meta-label {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-dim); min-width: 80px;
+}
+.meta-value { color: var(--text-muted); }
+.meta-value strong { color: var(--gold); }
+
+.philo-visual {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 280px;
+}
+
+/* Pramana Cards */
+.pramana-grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 1.25rem; margin: 2rem 0;
+}
+.pramana-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.5rem;
+  position: relative; overflow: hidden; transition: var(--transition);
+  cursor: pointer;
+}
+.pramana-card:hover { border-color: var(--saffron); background: var(--surface2); transform: scale(1.02); }
+.pramana-num {
+  font-family: var(--font-display); font-size: 2.5rem; font-weight: 900;
+  color: rgba(255,107,0,0.15); position: absolute; top: 0.5rem; right: 1rem;
+  line-height: 1;
+}
+.pramana-card h4 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  color: var(--saffron); margin-bottom: 0.25rem;
+}
+.pramana-card .sanskrit { font-size: 0.9rem; color: var(--gold); font-style: italic; margin-bottom: 0.5rem; }
+.pramana-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Syllogism */
+.syllogism {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem; margin: 2rem 0;
+}
+.syllogism h4 {
+  font-family: var(--font-display); font-size: 1.1rem; color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.syllogism-flow {
+  display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+}
+.syllogism-step {
+  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(212,175,55,0.1));
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem; min-width: 120px; text-align: center;
+  transition: var(--transition);
+}
+.syllogism-step:hover { border-color: var(--saffron); transform: translateY(-3px); }
+.syllogism-step .label {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.25rem;
+}
+.syllogism-step .value { font-family: var(--font-display); font-size: 0.95rem; color: var(--text); }
+.syllogism-arrow { font-size: 1.5rem; color: var(--saffron); padding: 0 0.5rem; }
+
+/* Padarthas */
+.padarthas-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 2rem 0;
+}
+.padartha-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.25rem;
+  text-align: center; transition: var(--transition);
+  cursor: pointer;
+}
+.padartha-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--glow-gold); }
+.padartha-num {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim);
+  margin-bottom: 0.5rem; letter-spacing: 0.1em;
+}
+.padartha-card h4 {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.padartha-card .sanskrit { font-size: 0.9rem; color: var(--saffron); font-style: italic; }
+.padartha-card p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.5; }
+
+/* Atom SVG */
+.atom-container {
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+#atom-svg { animation: rotate-atom 20s linear infinite; }
+@keyframes rotate-atom { to { transform: rotate(360deg); } }
+
+/* Tattvas */
+.tattva-flow {
+  display: flex; flex-direction: column; gap: 0.5rem; margin: 2rem 0;
+}
+.tattva-row { display: flex; gap: 0.5rem; align-items: center; justify-content: center; }
+.tattva-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.5rem 1rem;
+  font-size: 0.85rem; color: var(--text-muted); text-align: center;
+  transition: var(--transition); cursor: pointer; white-space: nowrap;
+}
+.tattva-box:hover { border-color: var(--lotus); color: var(--text); background: var(--surface2); }
+.tattva-box.primary {
+  background: linear-gradient(135deg, rgba(201,75,122,0.15), rgba(255,107,0,0.1));
+  border-color: var(--lotus); color: var(--lotus-light); font-weight: 600;
+  font-size: 1rem; padding: 0.75rem 1.5rem;
+}
+.tattva-box.secondary {
+  background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(255,107,0,0.08));
+  border-color: rgba(212,175,55,0.4); color: var(--gold);
+}
+.tattva-arrow { font-size: 1.2rem; color: var(--text-dim); }
+
+/* Sanskrit Quote Box */
+.sanskrit-box {
+  background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(255,107,0,0.06));
+  border: 1px solid rgba(212,175,55,0.3); border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm); padding: 1.75rem; margin: 2rem 0;
+}
+.sanskrit-box .quote {
+  font-family: var(--font-display); font-size: 1.3rem;
+  color: var(--gold); line-height: 1.7; margin-bottom: 0.75rem;
+}
+.sanskrit-box .meaning { font-style: italic; color: var(--text-muted); font-size: 1rem; }
+.sanskrit-box .source { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-dim); margin-top: 0.5rem; }
+
+/* Vedanta Schools */
+.vedanta-schools {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin: 2rem 0;
+}
+.vedanta-school {
+  border-radius: var(--radius); padding: 1.75rem;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+  transition: var(--transition); cursor: pointer;
+}
+.vedanta-school::before {
+  content: ''; position: absolute; inset: 0; opacity: 0;
+  transition: opacity 0.35s;
+}
+.vedanta-school:hover::before { opacity: 1; }
+.vedanta-school:hover { transform: translateY(-5px); }
+.vedanta-school.advaita {
+  background: linear-gradient(135deg, rgba(255,107,0,0.06), rgba(212,175,55,0.06));
+}
+.vedanta-school.advaita:hover { border-color: var(--saffron); box-shadow: 0 0 40px rgba(255,107,0,0.15); }
+.vedanta-school.vishishta {
+  background: linear-gradient(135deg, rgba(93,173,226,0.06), rgba(201,75,122,0.06));
+}
+.vedanta-school.vishishta:hover { border-color: var(--sky); box-shadow: 0 0 40px rgba(93,173,226,0.15); }
+.vedanta-school.dvaita {
+  background: linear-gradient(135deg, rgba(46,204,113,0.06), rgba(93,173,226,0.06));
+}
+.vedanta-school.dvaita:hover { border-color: var(--jade); box-shadow: 0 0 40px rgba(46,204,113,0.15); }
+.vedanta-school h4 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.advaita h4 { color: var(--saffron); }
+.vishishta h4 { color: var(--sky); }
+.dvaita h4 { color: var(--jade); }
+.vedanta-school .thinker {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.vedanta-school p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Mahavakyas */
+.mahavakya-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+.mahavakya-card {
+  border-radius: var(--radius); padding: 2rem; text-align: center;
+  border: 1px solid; position: relative; overflow: hidden;
+  transition: var(--transition); cursor: pointer;
+}
+.mahavakya-card:hover { transform: scale(1.03); }
+.mahavakya-card .maha-sanskrit {
+  font-family: var(--font-display); font-size: 1.5rem;
+  font-weight: 700; margin-bottom: 0.5rem;
+}
+.mahavakya-card .maha-trans { font-size: 0.95rem; color: var(--text-muted); font-style: italic; }
+.mahavakya-card .maha-source { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim); margin-top: 0.75rem; }
+.mahavakya-card:first-child {
+  background: linear-gradient(135deg, rgba(255,107,0,0.08), rgba(212,175,55,0.05));
+  border-color: rgba(255,107,0,0.3);
+}
+.mahavakya-card:first-child .maha-sanskrit { color: var(--saffron); }
+.mahavakya-card:last-child {
+  background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(201,75,122,0.05));
+  border-color: rgba(212,175,55,0.3);
+}
+.mahavakya-card:last-child .maha-sanskrit { color: var(--gold); }
+
+/* =============================================
+   COMPARISON TABLE
+============================================= */
+#comparison { background: var(--bg2); }
+.compare-table {
+  margin-top: 3rem; overflow-x: auto;
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+table {
+  width: 100%; border-collapse: collapse;
+  background: var(--surface); font-size: 1rem;
+}
+thead { background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(212,175,55,0.1)); }
+th {
+  padding: 1.25rem 1.5rem; text-align: left;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold); font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 1.1rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-muted); vertical-align: top; line-height: 1.6;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+.row-label {
+  font-family: var(--font-display); font-weight: 700; color: var(--text);
+  white-space: nowrap;
+}
+.tag {
+  display: inline-block; padding: 2px 10px; border-radius: 99px;
+  font-size: 0.78rem; font-family: var(--font-mono);
+}
+.tag-nyaya { background: rgba(255,107,0,0.15); color: var(--saffron); }
+.tag-vaish { background: rgba(212,175,55,0.15); color: var(--gold); }
+.tag-sankhya { background: rgba(201,75,122,0.15); color: var(--lotus-light); }
+.tag-vedanta { background: rgba(93,173,226,0.15); color: var(--sky); }
+
+/* =============================================
+   INTERCONNECTIONS
+============================================= */
+#interconnections { background: var(--bg); }
+.connect-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+.connect-card {
+  border-radius: var(--radius); padding: 2rem;
+  background: var(--surface); border: 1px solid var(--border);
+  position: relative; overflow: hidden; transition: var(--transition);
+}
+.connect-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+.connect-badge {
+  display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.connect-school-tag {
+  padding: 4px 12px; border-radius: 99px; font-size: 0.75rem;
+  font-family: var(--font-mono); font-weight: 700;
+}
+.connect-arrow { font-size: 1.2rem; color: var(--text-dim); }
+.connect-card h4 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  color: var(--gold); margin-bottom: 0.75rem;
+}
+.connect-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+/* =============================================
+   MODERN RELEVANCE
+============================================= */
+#relevance { background: var(--bg2); }
+.relevance-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; margin-top: 3rem; }
+.relevance-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  transition: var(--transition);
+}
+.relevance-card:hover { border-color: var(--saffron); background: var(--surface2); transform: translateY(-3px); }
+.relevance-icon {
+  font-size: 2.5rem; flex-shrink: 0;
+  width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface2); border-radius: 50%; border: 1px solid var(--border);
+}
+.relevance-card h4 {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.relevance-card .subtitle {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--saffron);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;
+}
+.relevance-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+/* =============================================
+   QUOTES SECTION
+============================================= */
+#quotes { background: var(--bg); }
+.quotes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+.quote-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+  position: relative; overflow: hidden; transition: var(--transition);
+}
+.quote-card::before {
+  content: '"'; position: absolute; top: -0.5rem; left: 1rem;
+  font-family: var(--font-display); font-size: 6rem; font-weight: 900;
+  color: rgba(212,175,55,0.06); line-height: 1; pointer-events: none;
+}
+.quote-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.quote-card .q-sanskrit {
+  font-family: var(--font-display); font-size: 1.1rem;
+  color: var(--gold); line-height: 1.7; margin-bottom: 1rem;
+}
+.quote-card .q-translation { font-style: italic; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+.quote-card .q-source {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--saffron); text-transform: uppercase; margin-top: 1rem;
+}
+
+/* =============================================
+   FAQ ACCORDION
+============================================= */
+#faq { background: var(--bg2); }
+.faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; max-width: 900px; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden;
+  transition: var(--transition);
+}
+.faq-item.open { border-color: var(--gold); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 1.5rem; cursor: pointer;
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
+  color: var(--text); transition: var(--transition);
+  user-select: none;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-q .faq-icon {
+  font-size: 1.25rem; color: var(--gold); transition: transform 0.35s;
+  flex-shrink: 0; margin-left: 1rem;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 1.5rem;
+  color: var(--text-muted); font-size: 1rem; line-height: 1.8;
+}
+.faq-item.open .faq-a { max-height: 500px; padding: 0 1.5rem 1.5rem; }
+
+/* =============================================
+   BACK TO TOP
+============================================= */
+#back-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--lotus));
+  color: white; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; z-index: 1000;
+  box-shadow: 0 4px 20px rgba(255,107,0,0.4);
+  opacity: 0; pointer-events: none; transition: var(--transition);
+  transform: translateY(20px);
+}
+#back-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+#back-top:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,107,0,0.6); }
+
+/* =============================================
+   FOOTER & CREDITS
+============================================= */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 4rem 2rem 2rem;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand .logo {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.footer-brand p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+.footer-col h5 {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-col ul li a { color: var(--text-muted); font-size: 0.95rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); }
+
+.built-by {
+  border-top: 1px solid var(--border); padding-top: 2.5rem;
+  margin-top: 2rem;
+}
+.built-by-title {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--text-dim); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.built-by-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.team-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem;
+}
+.team-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.25rem; text-align: center;
+  transition: var(--transition);
+}
+.team-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.team-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--lotus));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: white;
+  margin: 0 auto 0.75rem;
+  box-shadow: 0 0 20px rgba(255,107,0,0.3);
+}
+.team-card h4 {
+  font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
+  color: var(--text); margin-bottom: 0.25rem;
+}
+.team-card .entry {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--saffron);
+}
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1.5rem; border-top: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.85rem;
+}
+.footer-bottom .dept { color: var(--text-muted); }
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+@media(max-width:1024px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .philo-hero-banner { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .quotes-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg2); padding: 1rem 2rem; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .class-grid { grid-template-columns: 1fr; }
+  .pramana-grid { grid-template-columns: 1fr; }
+  .padarthas-grid { grid-template-columns: repeat(2,1fr); }
+  .vedanta-schools { grid-template-columns: 1fr; }
+  .mahavakya-grid { grid-template-columns: 1fr; }
+  .relevance-grid { grid-template-columns: 1fr; }
+  .connect-grid { grid-template-columns: 1fr; }
+  .quotes-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .timeline-line { left: 20px; }
+  .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+  .timeline-dot { left: 20px; }
+  .timeline-spacer { display: none; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .syllogism-flow { flex-direction: column; align-items: center; }
+  .syllogism-arrow { transform: rotate(90deg); }
+}
+@media(max-width:480px) {
+  section { padding: 70px 1.25rem; }
+  .padarthas-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-om">ॐ</div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  <div class="loader-text">Loading the Darshanas…</div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Indian Philosophy</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#philosophies">Schools</a></li>
+      <li><a href="#comparison">Compare</a></li>
+      <li><a href="#relevance">Relevance</a></li>
+      <li><a href="#quotes">Quotes</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle">☀ Light</button>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="hero-glow glow-3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Indian Knowledge System · Darshana Shastra</div>
+    <h1 class="hero-title">
+      Foundations of<br/>
+      <span class="gradient-text">Indian Philosophy</span>
+    </h1>
+    <div class="hero-subtitle">"From Logic to Liberation"</div>
+    <div class="hero-sanskrit">सत्यं ज्ञानम् अनन्तं ब्रह्म</div>
+    <div style="font-family: var(--font-body); font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted); margin-bottom: 2.5rem; letter-spacing: 0.04em; animation: fadeInUp 0.8s 0.4s ease both;">Mentored by <span style="color: var(--gold); font-weight: 600;">Dr. Neeraj Tripathi</span></div>
+    <a href="#intro" class="hero-cta">
+      Explore the Darshanas
+      <span>→</span>
+    </a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+  <div class="section-inner">
+    <div class="section-label">Section 01</div>
+    <h2 class="section-title reveal">What is <span class="gradient-text">Indian Philosophy?</span></h2>
+    <p class="section-lead reveal">One of the oldest philosophical traditions in the world, Indian philosophy encompasses a rich tapestry of thought spanning thousands of years — from the Vedic hymns to the Upanishads, from logic to liberation.</p>
+
+    <div class="intro-grid" style="margin-top:3rem;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold);margin-bottom:1rem;" class="reveal">The Meaning of <em>Darshana</em></h3>
+        <p class="reveal reveal-delay-1" style="color:var(--text-muted);margin-bottom:1.5rem;">The Sanskrit word <strong style="color:var(--text)">Darshana</strong> (दर्शन) literally means "to see" or "to vision." In philosophical context, it refers to a systematic <em>vision of reality</em> — a coherent worldview that addresses the nature of existence, knowledge, and the path to human freedom. Unlike Western philosophy which often separates metaphysics from ethics, each Darshana is an integrated system where knowledge and liberation are inseparable.</p>
+        <p class="reveal reveal-delay-2" style="color:var(--text-muted);margin-bottom:1.5rem;">Indian philosophy is unified by a singular aim: <strong style="color:var(--saffron)">Moksha</strong> — liberation from the cycle of birth, death, and rebirth (Samsara). Each school takes a different path, but the destination is the same: the freedom of the self from ignorance.</p>
+
+        <div class="darshana-box reveal reveal-delay-3">
+          <div style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.5rem;">Taittiriya Upanishad · 2.1</div>
+          <div class="sanskrit-quote">सत्यं ज्ञानम् अनन्तं ब्रह्म</div>
+          <div class="translation">— "Brahman is Truth, Knowledge, and Infinity."<br/>This foundational statement encapsulates the highest aspiration of Indian philosophical inquiry: to know the ultimate, infinite truth that underlies all existence.</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);margin-bottom:1.25rem;" class="reveal reveal-delay-1">Four Pillars of Indian Thought</h3>
+        <div class="concept-grid reveal reveal-delay-2">
+          <div class="concept-card" style="--accent:var(--saffron)">
+            <div class="icon">⚖️</div>
+            <h4>Dharma</h4>
+            <p>Cosmic order, moral duty, and righteous law that sustains the universe and human society.</p>
+          </div>
+          <div class="concept-card" style="--accent:var(--gold)">
+            <div class="icon">♾️</div>
+            <h4>Karma</h4>
+            <p>The universal law of cause and effect — every action generates a corresponding reaction across lifetimes.</p>
+          </div>
+          <div class="concept-card" style="--accent:var(--lotus)">
+            <div class="icon">🔄</div>
+            <h4>Samsara</h4>
+            <p>The continuous cycle of death and rebirth, driven by karma and ignorance of one's true nature.</p>
+          </div>
+          <div class="concept-card" style="--accent:var(--sky)">
+            <div class="icon">🔆</div>
+            <h4>Moksha</h4>
+            <p>Liberation — the ultimate goal of human existence; freedom from Samsara through wisdom and realization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title reveal">Historical <span class="gradient-text">Timeline</span></h2>
+    <p class="section-lead reveal">A 4,000-year journey of philosophical evolution — from oral hymns to systematic treatises.</p>
+
+    <div class="timeline-container" style="margin-top:4rem;">
+      <div class="timeline-line"></div>
+      <div class="timeline-items">
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <div class="timeline-date">~1500 – 1000 BCE</div>
+            <h3>Vedic Period</h3>
+            <p>The earliest layer of Indian thought. The four Vedas (Rigveda, Samaveda, Yajurveda, Atharvaveda) are composed. Hymns addressed to natural forces begin to reveal a cosmological worldview. The concepts of Ṛta (cosmic order) and Brahman emerge.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">~800 – 200 BCE</div>
+            <h3>Upanishadic Period</h3>
+            <p>The Upanishads — philosophical culminations of the Vedas — turn inquiry inward. Concepts like Atman (individual self), Brahman (universal reality), Karma, and Moksha are systematically developed. This period forms the foundation of Vedantic thought.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-content">
+            <div class="timeline-date">~300 BCE – 500 CE</div>
+            <h3>Classical Darshana Period</h3>
+            <p>Six orthodox (Āstika) schools crystallize. Gautama composes the Nyaya Sutras, Kanada the Vaisheshika Sutras, Kapila founds Sankhya, and the Brahma Sutras (Vedanta) are attributed to Badarayana. These schools engage in vigorous debate and refinement.</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-spacer"></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-spacer"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">~700 – 1200 CE</div>
+            <h3>Post-Classical Synthesis</h3>
+            <p>Adi Shankaracharya (788–820 CE) systematizes Advaita Vedanta. Ramanuja (1017–1137 CE) presents Vishishtadvaita, and Madhva (1238–1317 CE) formulates Dvaita Vedanta. Navya-Nyaya ("New Logic") emerges as a sophisticated logical system influencing modern formal logic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSIFICATION -->
+<section id="classification">
+  <div class="section-inner">
+    <div class="section-label">Section 03</div>
+    <h2 class="section-title reveal">Classification of <span class="gradient-text">Schools</span></h2>
+    <p class="section-lead reveal">Indian philosophy divides into Āstika (orthodox) and Nāstika (heterodox) schools based on their acceptance of the authority of the Vedas.</p>
+
+    <div class="class-grid" style="margin-top:3rem;">
+      <div class="class-card astika reveal">
+        <span class="class-badge">Āstika · Orthodox</span>
+        <h3>Six Orthodox Schools</h3>
+        <p style="color:var(--text-muted);margin:1rem 0;line-height:1.7;">These schools accept the authority of the Vedas as a valid source of knowledge (Shabda Pramana). They form the classical mainstream of Hindu philosophical tradition. Our four schools of focus belong here.</p>
+        <div class="class-schools">
+          <span class="school-pill highlight">Nyāya</span>
+          <span class="school-pill highlight">Vaisheshika</span>
+          <span class="school-pill highlight">Sānkhya</span>
+          <span class="school-pill highlight">Vedānta</span>
+          <span class="school-pill">Yoga</span>
+          <span class="school-pill">Mīmāmsā</span>
+        </div>
+      </div>
+      <div class="class-card nastika reveal reveal-delay-2">
+        <span class="class-badge">Nāstika · Heterodox</span>
+        <h3>Three Heterodox Schools</h3>
+        <p style="color:var(--text-muted);margin:1rem 0;line-height:1.7;">These schools reject the authority of the Vedas. They developed independently and represent alternative spiritual traditions, some of which have become major world religions.</p>
+        <div class="class-schools">
+          <span class="school-pill" style="background:rgba(93,173,226,0.1);color:var(--sky);">Buddhism</span>
+          <span class="school-pill" style="background:rgba(46,204,113,0.1);color:var(--jade);">Jainism</span>
+          <span class="school-pill" style="background:rgba(200,200,200,0.1);color:var(--text-muted);">Chārvāka (Materialism)</span>
+        </div>
+        <p style="color:var(--text-dim);font-size:0.9rem;margin-top:1rem;font-style:italic;">Note: The Buddha and Mahavira both lived in the 5th–6th century BCE, contemporaneous with early classical Darshana formation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY SECTIONS -->
+<section id="philosophies">
+  <div class="section-inner">
+    <div class="section-label">Section 04</div>
+    <h2 class="section-title reveal">The Four <span class="gradient-text">Darshanas</span></h2>
+    <p class="section-lead reveal">Deep, structured study of each philosophical school — its founder, core doctrines, logical frameworks, and path to liberation.</p>
+
+    <div class="philo-tabs">
+      <button class="philo-tab active" data-tab="nyaya">01 · Nyāya</button>
+      <button class="philo-tab" data-tab="vaisheshika">02 · Vaisheshika</button>
+      <button class="philo-tab" data-tab="sankhya">03 · Sānkhya</button>
+      <button class="philo-tab" data-tab="vedanta">04 · Vedānta</button>
+    </div>
+
+    <div class="philo-panels">
+
+      <!-- NYAYA -->
+      <div class="philo-panel active" id="tab-nyaya">
+        <div class="philo-hero-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--saffron);margin-bottom:0.75rem;">School of Logic &amp; Epistemology</div>
+            <h3 style="font-family:var(--font-display);font-size:2.2rem;font-weight:900;color:var(--text);margin-bottom:1rem;">Nyāya <span class="gradient-text">Philosophy</span></h3>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;">Nyāya, meaning "rule," "method," or "judgment," is the school of logic and epistemology. It provides an analytical framework for valid knowledge and argumentation, laying the foundation for rigorous debate in Indian intellectual tradition. By eliminating ignorance through correct reasoning, Nyāya holds, one attains liberation.</p>
+            <div class="philo-meta">
+              <div class="meta-row"><span class="meta-label">Founder</span><span class="meta-value"><strong>Sage Gautama</strong> (Akshapāda), c. 2nd century BCE</span></div>
+              <div class="meta-row"><span class="meta-label">Root Text</span><span class="meta-value"><strong>Nyāya Sūtras</strong> — 528 aphorisms in 5 books</span></div>
+              <div class="meta-row"><span class="meta-label">Core Focus</span><span class="meta-value">Logic, Epistemology, Valid Knowledge (Pramā)</span></div>
+              <div class="meta-row"><span class="meta-label">Ultimate Goal</span><span class="meta-value">Apavarga — cessation of all suffering through right knowledge</span></div>
+            </div>
+          </div>
+          <div class="philo-visual">
+            <svg width="280" height="280" viewBox="0 0 280 280">
+              <defs>
+                <radialGradient id="ng1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="140" cy="140" r="130" fill="url(#ng1)"/>
+              <circle cx="140" cy="140" r="100" fill="none" stroke="#FF6B00" stroke-opacity="0.2" stroke-width="1"/>
+              <circle cx="140" cy="140" r="70" fill="none" stroke="#D4AF37" stroke-opacity="0.25" stroke-width="1"/>
+              <circle cx="140" cy="140" r="40" fill="none" stroke="#FF6B00" stroke-opacity="0.4" stroke-width="1.5"/>
+              <!-- Pramana nodes -->
+              <circle cx="140" cy="40" r="18" fill="rgba(255,107,0,0.15)" stroke="#FF6B00" stroke-opacity="0.6" stroke-width="1.5"/>
+              <text x="140" y="36" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Pratyaksha</text>
+              <text x="140" y="47" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Perception</text>
+              <circle cx="240" cy="140" r="18" fill="rgba(255,107,0,0.15)" stroke="#FF6B00" stroke-opacity="0.6" stroke-width="1.5"/>
+              <text x="240" y="136" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Anumana</text>
+              <text x="240" y="147" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Inference</text>
+              <circle cx="140" cy="240" r="18" fill="rgba(255,107,0,0.15)" stroke="#FF6B00" stroke-opacity="0.6" stroke-width="1.5"/>
+              <text x="140" y="236" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Upamana</text>
+              <text x="140" y="247" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Comparison</text>
+              <circle cx="40" cy="140" r="18" fill="rgba(255,107,0,0.15)" stroke="#FF6B00" stroke-opacity="0.6" stroke-width="1.5"/>
+              <text x="40" y="136" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Shabda</text>
+              <text x="40" y="147" text-anchor="middle" font-family="serif" font-size="9" fill="#FF9A3C">Testimony</text>
+              <!-- Lines -->
+              <line x1="140" y1="58" x2="140" y2="100" stroke="#FF6B00" stroke-opacity="0.3" stroke-width="1"/>
+              <line x1="222" y1="140" x2="180" y2="140" stroke="#FF6B00" stroke-opacity="0.3" stroke-width="1"/>
+              <line x1="140" y1="222" x2="140" y2="180" stroke="#FF6B00" stroke-opacity="0.3" stroke-width="1"/>
+              <line x1="58" y1="140" x2="100" y2="140" stroke="#FF6B00" stroke-opacity="0.3" stroke-width="1"/>
+              <!-- Center -->
+              <text x="140" y="134" text-anchor="middle" font-family="serif" font-size="14" fill="#D4AF37" font-weight="bold">NYĀYA</text>
+              <text x="140" y="152" text-anchor="middle" font-family="serif" font-size="9" fill="rgba(240,232,216,0.5)">4 Pramānas</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:1.5rem;">The Four Pramānas — Sources of Valid Knowledge</h4>
+        <div class="pramana-grid">
+          <div class="pramana-card">
+            <div class="pramana-num">1</div>
+            <h4>Pratyaksha</h4>
+            <div class="sanskrit">प्रत्यक्ष</div>
+            <p><strong>Direct Perception</strong> — Knowledge arising from direct contact between the sense organs and their objects. Includes both ordinary (laukika) and extraordinary (alaukika) perception. The most direct form of valid knowledge.</p>
+          </div>
+          <div class="pramana-card">
+            <div class="pramana-num">2</div>
+            <h4>Anumāna</h4>
+            <div class="sanskrit">अनुमान</div>
+            <p><strong>Inference</strong> — Knowledge derived by reasoning from a known fact to an unknown. Requires a <em>vyāpti</em> (invariable concomitance). The smoke-fire inference is the canonical example: where there is smoke, there is fire.</p>
+          </div>
+          <div class="pramana-card">
+            <div class="pramana-num">3</div>
+            <h4>Upamāna</h4>
+            <div class="sanskrit">उपमान</div>
+            <p><strong>Comparison/Analogy</strong> — Knowledge arising from the perceived similarity between a known and an unknown thing. Unique to Nyāya — a fourth pramāna not recognized by all schools.</p>
+          </div>
+          <div class="pramana-card">
+            <div class="pramana-num">4</div>
+            <h4>Shabda</h4>
+            <div class="sanskrit">शब्द</div>
+            <p><strong>Verbal Testimony</strong> — Knowledge derived from the reliable statement of an authoritative person (Āpta). Includes the Vedas as the ultimate reliable testimony and covers all forms of credible communication.</p>
+          </div>
+        </div>
+
+        <div class="syllogism">
+          <h4>The Nyāya Syllogism (Pañcāvayava Vākya) — Five-Membered Argument</h4>
+          <div class="syllogism-flow">
+            <div class="syllogism-step">
+              <div class="label">Pratijñā</div>
+              <div class="value">The mountain has fire</div>
+            </div>
+            <div class="syllogism-arrow">→</div>
+            <div class="syllogism-step">
+              <div class="label">Hetu (Reason)</div>
+              <div class="value">Because it has smoke</div>
+            </div>
+            <div class="syllogism-arrow">→</div>
+            <div class="syllogism-step">
+              <div class="label">Udāharana</div>
+              <div class="value">Where there is smoke, there is fire (like a kitchen)</div>
+            </div>
+            <div class="syllogism-arrow">→</div>
+            <div class="syllogism-step">
+              <div class="label">Upanaya</div>
+              <div class="value">The mountain has smoke</div>
+            </div>
+            <div class="syllogism-arrow">→</div>
+            <div class="syllogism-step">
+              <div class="label">Nigamana</div>
+              <div class="value">∴ Mountain has fire</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sanskrit-box">
+          <div class="quote">तत्त्वज्ञानान्निःश्रेयसाधिगमः</div>
+          <div class="meaning">"Through knowledge of reality, one attains the highest good (niḥśreyasa)."</div>
+          <div class="source">Nyāya Sūtra 1.1.1 — Gautama</div>
+        </div>
+      </div>
+
+      <!-- VAISHESHIKA -->
+      <div class="philo-panel" id="tab-vaisheshika">
+        <div class="philo-hero-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">School of Atomism &amp; Categories</div>
+            <h3 style="font-family:var(--font-display);font-size:2.2rem;font-weight:900;margin-bottom:1rem;"><span style="background:linear-gradient(135deg,var(--gold),var(--saffron-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Vaisheshika</span> Philosophy</h3>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;">Vaisheshika — from <em>Vishesha</em> (particularity) — is the school of naturalistic atomism. It offers a pluralistic ontology in which reality is constituted by a plurality of ultimate entities. Remarkably, it proposed an atomic theory of matter over two thousand years before modern physics, positing that all physical objects are ultimately composed of indivisible atoms (Paramānus).</p>
+            <div class="philo-meta">
+              <div class="meta-row"><span class="meta-label">Founder</span><span class="meta-value"><strong>Sage Kaṇāda</strong> (Ulūka), c. 6th century BCE</span></div>
+              <div class="meta-row"><span class="meta-label">Root Text</span><span class="meta-value"><strong>Vaisheshika Sūtra</strong> — 370 sūtras</span></div>
+              <div class="meta-row"><span class="meta-label">Core Focus</span><span class="meta-value">Ontology, Atomism, Categories of Reality</span></div>
+              <div class="meta-row"><span class="meta-label">Relation</span><span class="meta-value">Closely allied with Nyāya — together called <em>Nyāya-Vaisheshika</em></span></div>
+            </div>
+          </div>
+          <div class="philo-visual atom-container">
+            <svg id="atom-svg" width="240" height="240" viewBox="0 0 240 240">
+              <defs>
+                <radialGradient id="nuc-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.7"/>
+                </radialGradient>
+              </defs>
+              <!-- Orbits -->
+              <ellipse cx="120" cy="120" rx="100" ry="40" fill="none" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="1.5"/>
+              <ellipse cx="120" cy="120" rx="100" ry="40" fill="none" stroke="#FF6B00" stroke-opacity="0.25" stroke-width="1.5" transform="rotate(60 120 120)"/>
+              <ellipse cx="120" cy="120" rx="100" ry="40" fill="none" stroke="#C94B7A" stroke-opacity="0.25" stroke-width="1.5" transform="rotate(-60 120 120)"/>
+              <!-- Nucleus -->
+              <circle cx="120" cy="120" r="18" fill="url(#nuc-grad)"/>
+              <text x="120" y="125" text-anchor="middle" font-family="serif" font-size="11" fill="white" font-weight="bold">Paramāṇu</text>
+              <!-- Electrons -->
+              <circle cx="220" cy="120" r="7" fill="#D4AF37"/>
+              <circle cx="20" cy="120" r="7" fill="#D4AF37"/>
+              <circle cx="170" cy="46" r="7" fill="#FF6B00"/>
+              <circle cx="70" cy="194" r="7" fill="#FF6B00"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:0.75rem;">The Atomic Theory (Paramāṇu Vāda)</h4>
+        <p style="color:var(--text-muted);margin-bottom:2rem;line-height:1.8;">Kaṇāda proposed that all matter is composed of <strong style="color:var(--text)">Paramāṇus</strong> — eternal, indivisible, and infinitely small particles. When two atoms combine, they form a <em>dvayanuka</em> (binary molecule); three dvayanuka form a <em>tryanuka</em> (large compound), and so on — a strikingly modern conception. Unlike Greek atomism (Democritus), Kaṇāda's atoms have qualitative differences in taste, smell, color, and touch.</p>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:1.25rem;">The Six Padārthas — Categories of Reality</h4>
+        <div class="padarthas-grid">
+          <div class="padartha-card">
+            <div class="padartha-num">01</div>
+            <h4>Dravya</h4>
+            <div class="sanskrit">द्रव्य</div>
+            <p>Substance — the substratum of qualities. Includes Earth, Water, Fire, Air, Ether, Time, Space, Soul, and Mind.</p>
+          </div>
+          <div class="padartha-card">
+            <div class="padartha-num">02</div>
+            <h4>Guṇa</h4>
+            <div class="sanskrit">गुण</div>
+            <p>Quality — properties that inhere in substances (color, taste, smell, touch, number, magnitude, and 17 others).</p>
+          </div>
+          <div class="padartha-card">
+            <div class="padartha-num">03</div>
+            <h4>Karma</h4>
+            <div class="sanskrit">कर्म</div>
+            <p>Action — upward/downward/transverse motion, expansion, and contraction. Actions are transient and reside in substances.</p>
+          </div>
+          <div class="padartha-card">
+            <div class="padartha-num">04</div>
+            <h4>Sāmānya</h4>
+            <div class="sanskrit">सामान्य</div>
+            <p>Generality — the universal that makes many individuals belong to the same class (e.g., "cowness" in all cows).</p>
+          </div>
+          <div class="padartha-card">
+            <div class="padartha-num">05</div>
+            <h4>Vishesha</h4>
+            <div class="sanskrit">विशेष</div>
+            <p>Particularity — the ultimate differentiator of eternal, individual substances that distinguishes each atom from others.</p>
+          </div>
+          <div class="padartha-card">
+            <div class="padartha-num">06</div>
+            <h4>Samavāya</h4>
+            <div class="sanskrit">समवाय</div>
+            <p>Inherence — the eternal, inseparable relation that holds qualities and actions within their substances (e.g., color in a cloth).</p>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-top:2rem;background:linear-gradient(135deg,rgba(212,175,55,0.06),rgba(93,173,226,0.04));">
+          <h4 style="font-family:var(--font-display);font-size:1.1rem;color:var(--gold);margin-bottom:0.75rem;">⚛️ Comparison with Modern Physics</h4>
+          <p style="color:var(--text-muted);line-height:1.8;">Vaisheshika atomism, though developed without empirical instruments, anticipates several modern ideas: the notion that macroscopic matter emerges from microscopic indivisibles (atoms/quarks), that motion and action are fundamental to material existence, and that qualities emerge from material composition. Whereas modern physics describes atoms as mostly empty space with energy, Vaisheshika atoms are fully solid — yet the core insight of irreducible physical units is remarkably convergent.</p>
+        </div>
+      </div>
+
+      <!-- SANKHYA -->
+      <div class="philo-panel" id="tab-sankhya">
+        <div class="philo-hero-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--lotus-light);margin-bottom:0.75rem;">School of Cosmological Dualism</div>
+            <h3 style="font-family:var(--font-display);font-size:2.2rem;font-weight:900;margin-bottom:1rem;"><span style="background:linear-gradient(135deg,var(--lotus),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Sānkhya</span> Philosophy</h3>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;">Sānkhya (meaning "enumeration" or "number") is one of the oldest extant schools, presenting a rigorous cosmological dualism. It posits two ultimate realities: <strong style="color:var(--lotus-light)">Purusha</strong> (pure consciousness) and <strong style="color:var(--saffron)">Prakriti</strong> (primordial matter). The entire universe — from mind to molecules — evolves from Prakriti in the presence of the witnessing Purusha.</p>
+            <div class="philo-meta">
+              <div class="meta-row"><span class="meta-label">Founder</span><span class="meta-value"><strong>Sage Kapila</strong>, c. 7th century BCE (attributed)</span></div>
+              <div class="meta-row"><span class="meta-label">Root Text</span><span class="meta-value"><strong>Sānkhya Kārikā</strong> — 72 kārikās by Īśvarakṛṣṇa (c. 350 CE)</span></div>
+              <div class="meta-row"><span class="meta-label">Core Focus</span><span class="meta-value">Cosmology, Dualism, Evolution of Universe</span></div>
+              <div class="meta-row"><span class="meta-label">Influence</span><span class="meta-value">Foundation for Yoga philosophy; key to Bhagavad Gītā</span></div>
+            </div>
+          </div>
+          <div class="philo-visual" style="flex-direction:column;gap:1rem;">
+            <div style="display:flex;gap:1.5rem;align-items:center;">
+              <div style="background:linear-gradient(135deg,rgba(201,75,122,0.15),rgba(201,75,122,0.05));border:2px solid var(--lotus);border-radius:var(--radius);padding:1.5rem;text-align:center;min-width:110px;">
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:var(--lotus-light);">Purusha</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Consciousness</div>
+                <div style="font-size:2rem;margin-top:0.5rem;">💡</div>
+              </div>
+              <div style="font-size:2rem;color:var(--text-dim);">⇌</div>
+              <div style="background:linear-gradient(135deg,rgba(255,107,0,0.15),rgba(255,107,0,0.05));border:2px solid var(--saffron);border-radius:var(--radius);padding:1.5rem;text-align:center;min-width:110px;">
+                <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:var(--saffron);">Prakriti</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;">Primordial Matter</div>
+                <div style="font-size:2rem;margin-top:0.5rem;">🌌</div>
+              </div>
+            </div>
+            <div style="font-size:0.85rem;color:var(--text-dim);text-align:center;max-width:280px;">Together they produce all 23 evolutes — the entire manifest universe</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:1.25rem;">The Three Guṇas of Prakriti</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;">
+          <div class="glass-card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">☀️</div>
+            <h4 style="font-family:var(--font-display);color:var(--gold);margin-bottom:0.5rem;">Sattva</h4>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Purity, clarity, lightness, harmony. The guṇa of intelligence and balance.</p>
+          </div>
+          <div class="glass-card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🔥</div>
+            <h4 style="font-family:var(--font-display);color:var(--saffron);margin-bottom:0.5rem;">Rajas</h4>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Activity, passion, motion, dynamism. The guṇa that drives creation and change.</p>
+          </div>
+          <div class="glass-card" style="text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🌑</div>
+            <h4 style="font-family:var(--font-display);color:var(--text-muted);margin-bottom:0.5rem;">Tamas</h4>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Inertia, heaviness, obscuration, darkness. The guṇa of mass and stability.</p>
+          </div>
+        </div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:1.25rem;">The 24 Tattvas — Hierarchy of Evolution</h4>
+        <div class="tattva-flow">
+          <div class="tattva-row">
+            <div class="tattva-box primary">Prakriti (Primordial Matter)</div>
+            <div class="tattva-arrow">+</div>
+            <div class="tattva-box primary">Purusha (Pure Consciousness)</div>
+          </div>
+          <div style="text-align:center;color:var(--text-dim);font-size:1.5rem;">↓</div>
+          <div class="tattva-row">
+            <div class="tattva-box secondary">Mahat / Buddhi (Cosmic Intelligence)</div>
+          </div>
+          <div style="text-align:center;color:var(--text-dim);font-size:1.5rem;">↓</div>
+          <div class="tattva-row">
+            <div class="tattva-box secondary">Ahaṃkāra (Ego / I-maker)</div>
+          </div>
+          <div style="text-align:center;color:var(--text-dim);font-size:1.5rem;">↓</div>
+          <div class="tattva-row" style="flex-wrap:wrap;justify-content:center;">
+            <div class="tattva-box">Manas (Mind)</div>
+            <div class="tattva-box">5 Jñānendriyas (Sense organs)</div>
+            <div class="tattva-box">5 Karmendriyas (Action organs)</div>
+            <div class="tattva-box">5 Tanmātras (Subtle elements)</div>
+          </div>
+          <div style="text-align:center;color:var(--text-dim);font-size:1.5rem;">↓</div>
+          <div class="tattva-row">
+            <div class="tattva-box">Earth</div>
+            <div class="tattva-box">Water</div>
+            <div class="tattva-box">Fire</div>
+            <div class="tattva-box">Air</div>
+            <div class="tattva-box">Ether</div>
+          </div>
+        </div>
+
+        <div class="sanskrit-box" style="margin-top:2rem;">
+          <div class="quote">पुरुषः प्रकृतिस्थो हि भुङ्क्ते प्रकृतिजान्गुणान्</div>
+          <div class="meaning">"The Purusha, dwelling in Prakriti, experiences the guṇas born of Prakriti."<br/>The confusion between the witnessing consciousness and active matter is the root of all suffering; discrimination (Viveka) between them is liberation.</div>
+          <div class="source">Bhagavad Gītā 13.21 — Also central to Sānkhya doctrine</div>
+        </div>
+      </div>
+
+      <!-- VEDANTA -->
+      <div class="philo-panel" id="tab-vedanta">
+        <div class="philo-hero-banner">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sky);margin-bottom:0.75rem;">School of Ultimate Reality</div>
+            <h3 style="font-family:var(--font-display);font-size:2.2rem;font-weight:900;margin-bottom:1rem;"><span style="background:linear-gradient(135deg,var(--sky),var(--lotus));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Vedānta</span> Philosophy</h3>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;">Vedānta — literally "end of the Vedas" — represents the culmination of Indian philosophical inquiry. Grounded in the Upanishads, the Brahma Sūtras, and the Bhagavad Gītā (the <em>Prasthānatrayī</em>), Vedanta explores the nature of <strong style="color:var(--sky)">Brahman</strong> (ultimate reality) and <strong style="color:var(--gold)">Ātman</strong> (individual self), and the relationship between them.</p>
+            <div class="philo-meta">
+              <div class="meta-row"><span class="meta-label">Basis</span><span class="meta-value">Upanishads + Brahma Sūtras (Bādarāyaṇa) + Bhagavad Gītā</span></div>
+              <div class="meta-row"><span class="meta-label">Key Concept</span><span class="meta-value"><strong>Brahman</strong> (Ultimate Reality) · <strong>Ātman</strong> (Self) · <strong>Māyā</strong> (Illusion)</span></div>
+              <div class="meta-row"><span class="meta-label">Core Focus</span><span class="meta-value">Metaphysics, Theology, Consciousness, Liberation</span></div>
+            </div>
+          </div>
+          <div class="philo-visual">
+            <div style="position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center;">
+              <div style="position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(93,173,226,0.15) 0%,transparent 70%);animation:float3 8s ease-in-out infinite;"></div>
+              <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.12) 0%,transparent 70%);"></div>
+              <div style="position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,75,122,0.15) 0%,transparent 70%);"></div>
+              <div style="position:relative;text-align:center;">
+                <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);font-weight:900;">ॐ</div>
+                <div style="font-family:var(--font-display);font-size:0.9rem;color:var(--sky);">Brahman</div>
+                <div style="font-size:0.7rem;color:var(--text-dim);margin-top:0.25rem;">= Ātman</div>
+              </div>
+              <div style="position:absolute;top:20px;right:20px;font-size:0.75rem;color:var(--lotus-light);font-family:var(--font-display);">Advaita</div>
+              <div style="position:absolute;bottom:30px;left:15px;font-size:0.75rem;color:var(--sky);font-family:var(--font-display);">Vishishtadvaita</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin-bottom:1.25rem;">Three Sub-Schools of Vedānta</h4>
+        <div class="vedanta-schools">
+          <div class="vedanta-school advaita">
+            <h4>Advaita Vedānta</h4>
+            <div class="thinker">Ādi Śaṅkarācārya · 788–820 CE</div>
+            <p>Non-dualism. Brahman alone is real; the individual self (Ātman) is identical to Brahman. The apparent multiplicity of the world is Māyā — cosmic illusion. Liberation is the direct realization of this non-dual identity: <em>"Ahaṃ Brahmāsmi"</em>.</p>
+          </div>
+          <div class="vedanta-school vishishta">
+            <h4>Vishishtādvaita</h4>
+            <div class="thinker">Rāmānuja · 1017–1137 CE</div>
+            <p>Qualified non-dualism. Brahman is real and one, but souls and matter are real as modes of Brahman. Liberation means reaching and residing with Brahman (Viṣṇu/Nārāyaṇa) in eternal bliss, not merging indistinguishably into it.</p>
+          </div>
+          <div class="vedanta-school dvaita">
+            <h4>Dvaita Vedānta</h4>
+            <div class="thinker">Madhvācārya · 1238–1317 CE</div>
+            <p>Dualism. God (Viṣṇu), souls, and matter are permanently, irrevocably distinct. Liberation is eternal proximity and devotion to Viṣṇu — the individual self remains distinct, experiencing bliss in God's presence forever.</p>
+          </div>
+        </div>
+
+        <h4 style="font-family:var(--font-display);font-size:1.3rem;color:var(--gold);margin:2rem 0 1.25rem;">The Mahāvākyas — Great Sayings</h4>
+        <div class="mahavakya-grid">
+          <div class="mahavakya-card">
+            <div class="maha-sanskrit">अहं ब्रह्मास्मि</div>
+            <div class="maha-trans">"I am Brahman" — The individual self declares its identity with the ultimate reality. This is not ego assertion but the recognition of one's deepest nature beyond body, mind, and personality.</div>
+            <div class="maha-source">Bṛhadāraṇyaka Upaniṣad 1.4.10</div>
+          </div>
+          <div class="mahavakya-card">
+            <div class="maha-sanskrit">तत्त्वमसि</div>
+            <div class="maha-trans">"That Thou Art" — Spoken by sage Uddālaka to his son Śvetaketu. The word "that" refers to Brahman, and "thou" to the individual self — they are one and the same ultimate reality.</div>
+            <div class="maha-source">Chāndogya Upaniṣad 6.8.7</div>
+          </div>
+        </div>
+
+        <div class="sanskrit-box">
+          <div class="quote">सर्वं खल्विदं ब्रह्म</div>
+          <div class="meaning">"All this is indeed Brahman." Everything that exists — from the smallest particle to the vastest cosmos — is a manifestation of the one, undivided Brahman. The diversity of the world does not negate unity; it expresses it.</div>
+          <div class="source">Chāndogya Upaniṣad 3.14.1</div>
+        </div>
+      </div>
+
+    </div><!-- /philo-panels -->
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="section-inner">
+    <div class="section-label">Section 05</div>
+    <h2 class="section-title reveal">Comparative <span class="gradient-text">Analysis</span></h2>
+    <p class="section-lead reveal">A systematic comparison of the four schools across fundamental philosophical dimensions.</p>
+
+    <div class="compare-table reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th><span class="tag tag-nyaya">Nyāya</span></th>
+            <th><span class="tag tag-vaish">Vaisheshika</span></th>
+            <th><span class="tag tag-sankhya">Sānkhya</span></th>
+            <th><span class="tag tag-vedanta">Vedānta</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">Nature of Reality</td>
+            <td>Pluralistic — God, souls, and world are distinct real entities</td>
+            <td>Pluralistic — six categories of real existents including atoms</td>
+            <td>Dualistic — Purusha (consciousness) and Prakriti (matter)</td>
+            <td>Non-dual (Advaita) or qualified non-dual — Brahman alone is ultimately real</td>
+          </tr>
+          <tr>
+            <td class="row-label">God (Īśvara)</td>
+            <td>Affirmed — God is the ultimate ruler and liberator of souls</td>
+            <td>Later tradition accepts God; earlier is silent</td>
+            <td>Traditionally non-theistic — liberation through knowledge, not God</td>
+            <td>Central — Brahman is both ultimate reality and God (in theistic schools)</td>
+          </tr>
+          <tr>
+            <td class="row-label">Theory of Knowledge</td>
+            <td>4 Pramāṇas: Perception, Inference, Comparison, Testimony</td>
+            <td>3 Pramāṇas: Perception, Inference, Testimony</td>
+            <td>3 Pramāṇas: Perception, Inference, Testimony</td>
+            <td>3 Pramāṇas + Vedic revelation as supreme; intuitive self-knowledge (Anubhava)</td>
+          </tr>
+          <tr>
+            <td class="row-label">Liberation (Moksha)</td>
+            <td>Apavarga — absolute cessation of pain; soul rests in pure unconsciousness</td>
+            <td>Destruction of dharma/adharma; spiritual isolation</td>
+            <td>Kaivalya — isolation of pure Purusha from Prakriti; discrimination (Viveka)</td>
+            <td>Mukti — realization of identity with Brahman (Advaita) or eternal union with God</td>
+          </tr>
+          <tr>
+            <td class="row-label">Root Cause of Bondage</td>
+            <td>Mithyājñāna — erroneous knowledge and false identification</td>
+            <td>Ignorance of true categories of reality</td>
+            <td>Avidyā — failure to distinguish Purusha from Prakriti (guṇas)</td>
+            <td>Avidyā + Māyā — cosmic and individual ignorance of Brahman-Ātman unity</td>
+          </tr>
+          <tr>
+            <td class="row-label">Cosmology</td>
+            <td>World is real, created by God from eternal atoms and souls</td>
+            <td>Atomic — world built up from Paramāṇus combining progressively</td>
+            <td>Evolution of 24 tattvas from Prakriti in presence of Purusha</td>
+            <td>Vivartavāda (Advaita) — world is apparent; or real as Brahman's body (Rāmānuja)</td>
+          </tr>
+          <tr>
+            <td class="row-label">Method / Path</td>
+            <td>Logical reasoning, debate, removal of false knowledge</td>
+            <td>Ontological analysis, study of categories</td>
+            <td>Sānkhya discrimination (Viveka-khyāti), study of 24 tattvas</td>
+            <td>Jñāna (knowledge), Bhakti (devotion), Karma (action); Mahāvākya meditation</td>
+          </tr>
+          <tr>
+            <td class="row-label">Modern Parallel</td>
+            <td>Logic, AI reasoning, formal epistemology</td>
+            <td>Particle physics, atomism, ontology</td>
+            <td>Psychology, dualism of mind-matter, evolutionary cosmology</td>
+            <td>Consciousness studies, panpsychism, non-dual neuroscience</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INTERCONNECTIONS -->
+<section id="interconnections">
+  <div class="section-inner">
+    <div class="section-label">Section 06</div>
+    <h2 class="section-title reveal">Interconnections <span class="gradient-text">&amp; Synthesis</span></h2>
+    <p class="section-lead reveal">These four schools are not isolated systems — they engage in a rich dialogue of mutual influence, debate, and philosophical complementarity.</p>
+
+    <div class="connect-grid">
+      <div class="connect-card reveal">
+        <div class="connect-badge">
+          <span class="connect-school-tag" style="background:rgba(255,107,0,0.15);color:var(--saffron);">Nyāya</span>
+          <span class="connect-arrow">+</span>
+          <span class="connect-school-tag" style="background:rgba(212,175,55,0.15);color:var(--gold);">Vaisheshika</span>
+        </div>
+        <h4>The Logic-Ontology Alliance</h4>
+        <p>Nyāya provides the <em>methodology</em> (how we know) while Vaisheshika provides the <em>content</em> (what exists). Together, called <strong>Nyāya-Vaisheshika</strong>, they form the most systematic realist philosophy in India. Nyāya's pramāṇas are used to defend Vaisheshika's ontological categories, and the atomic theory provides the metaphysical foundation that Nyāya's logic operates upon.</p>
+      </div>
+      <div class="connect-card reveal reveal-delay-2">
+        <div class="connect-badge">
+          <span class="connect-school-tag" style="background:rgba(201,75,122,0.15);color:var(--lotus-light);">Sānkhya</span>
+          <span class="connect-arrow">→</span>
+          <span class="connect-school-tag" style="background:rgba(93,173,226,0.15);color:var(--sky);">Yoga</span>
+        </div>
+        <h4>Sānkhya's Practical Offshoot</h4>
+        <p>Yoga philosophy explicitly accepts the Sānkhya ontology (Purusha-Prakriti dualism and the 24 tattvas) as its metaphysical basis. Where Sānkhya is purely theoretical, Yoga (Patañjali's Aṣṭāṅga Yoga) is its practical complement — the systematic <em>practice</em> of achieving Purusha-Prakriti discrimination. They are traditionally studied together as a pair.</p>
+      </div>
+      <div class="connect-card reveal reveal-delay-3">
+        <div class="connect-badge">
+          <span class="connect-school-tag" style="background:rgba(255,107,0,0.15);color:var(--saffron);">All Schools</span>
+          <span class="connect-arrow">→</span>
+          <span class="connect-school-tag" style="background:rgba(93,173,226,0.15);color:var(--sky);">Vedānta</span>
+        </div>
+        <h4>Vedānta as Philosophical Culmination</h4>
+        <p>Vedānta engages all other schools in deep dialogue. Śaṅkara extensively critiques Nyāya-Vaisheshika's theistic pluralism and Sānkhya's independent Prakriti. The Brahma Sūtras themselves are structured as responses to other schools' positions. Rather than ignoring rivals, Vedānta synthesizes and transcends them — making it the philosophical crown of classical Indian thought.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODERN RELEVANCE -->
+<section id="relevance">
+  <div class="section-inner">
+    <div class="section-label">Section 07</div>
+    <h2 class="section-title reveal">Modern <span class="gradient-text">Relevance</span></h2>
+    <p class="section-lead reveal">These ancient systems speak with startling clarity to contemporary science, psychology, and philosophy of mind.</p>
+
+    <div class="relevance-grid">
+      <div class="relevance-card reveal">
+        <div class="relevance-icon">🤖</div>
+        <div>
+          <div class="subtitle">Nyāya → Artificial Intelligence</div>
+          <h4>Logic, Reasoning &amp; AI</h4>
+          <p>Nyāya's formalization of valid inference (Anumāna), logical categories (padārthas), and the theory of Vyāpti (invariable concomitance) prefigures formal logic, propositional calculus, and machine reasoning. Modern AI systems — from expert systems to large language models — are built on the same goal Nyāya pursued: deriving true conclusions from premises through valid rules of inference. Nyāya even developed a theory of "fallacies" (Hetvābhāsa) centuries before Western logic.</p>
+        </div>
+      </div>
+      <div class="relevance-card reveal reveal-delay-1">
+        <div class="relevance-icon">⚛️</div>
+        <div>
+          <div class="subtitle">Vaisheshika → Physics</div>
+          <h4>Atomism &amp; Particle Physics</h4>
+          <p>Kaṇāda's Paramāṇu theory — that matter is composed of ultimate indivisible units with qualitative distinctions — resonates with quantum field theory's description of elementary particles. The Vaisheshika notion that different materials (earth, water, fire, air) have atoms of different qualities parallels modern physics' different fundamental particles (quarks, leptons) with distinct mass, charge, and spin properties.</p>
+        </div>
+      </div>
+      <div class="relevance-card reveal reveal-delay-2">
+        <div class="relevance-icon">🧠</div>
+        <div>
+          <div class="subtitle">Sānkhya → Psychology</div>
+          <h4>Mind-Matter &amp; Cognitive Science</h4>
+          <p>The Sānkhya model — distinguishing Purusha (pure witness-consciousness) from Prakriti (including the mind-body complex) — maps remarkably onto the hard problem of consciousness in modern philosophy of mind. The three Guṇas (Sattva, Rajas, Tamas) offer a psychological typology that anticipates personality theories. The 24-tattva evolution resonates with emergent complexity in cognitive science and systems theory.</p>
+        </div>
+      </div>
+      <div class="relevance-card reveal reveal-delay-3">
+        <div class="relevance-icon">🔬</div>
+        <div>
+          <div class="subtitle">Vedānta → Consciousness Studies</div>
+          <h4>Non-Duality &amp; Neuroscience</h4>
+          <p>Advaita Vedānta's claim that consciousness is the ultimate substrate of reality — not reducible to matter — is increasingly discussed in modern consciousness studies and quantum interpretations. Researchers like Erwin Schrödinger, David Bohm, and more recently Bernardo Kastrup have drawn explicit parallels between Advaita non-dualism and their own frameworks. The concept of Māyā also parallels constructivist theories of perception in neuroscience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <div class="section-inner">
+    <div class="section-label">Section 08</div>
+    <h2 class="section-title reveal">Scriptures &amp; <span class="gradient-text">Wisdom</span></h2>
+    <p class="section-lead reveal">The foundational texts speak across millennia — in Sanskrit whose precision and depth no translation fully captures.</p>
+
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <div class="q-sanskrit">अयं आत्मा ब्रह्म</div>
+        <div class="q-translation">"This Ātman is Brahman." One of the four Mahāvākyas — the individual self and the universal ground of being are not two different things.</div>
+        <div class="q-source">Māṇḍūkya Upaniṣad 1.2</div>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <div class="q-sanskrit">प्रज्ञानं ब्रह्म</div>
+        <div class="q-translation">"Consciousness (Prajñāna) is Brahman." Ultimate reality is not matter or void, but pure, self-luminous awareness — the substrate of all experience.</div>
+        <div class="q-source">Aitareya Upaniṣad 3.3</div>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <div class="q-sanskrit">योगश्चित्तवृत्तिनिरोधः</div>
+        <div class="q-translation">"Yoga is the cessation of the fluctuations of the mind." Patañjali's foundational definition — when the mind's movements cease, the Purusha shines in its own glory.</div>
+        <div class="q-source">Yoga Sūtra 1.2 — Patañjali</div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="q-sanskrit">नायमात्मा बलहीनेन लभ्यः</div>
+        <div class="q-translation">"This Ātman cannot be attained by the weak." The path to self-knowledge demands intellectual and moral courage — a message as urgent today as it was 3,000 years ago.</div>
+        <div class="q-source">Muṇḍaka Upaniṣad 3.2.4</div>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <div class="q-sanskrit">यदा सर्वे प्रमुच्यन्ते कामा येऽस्य हृदि श्रिताः</div>
+        <div class="q-translation">"When all desires lodged in the heart are released, then the mortal becomes immortal." Liberation is not distant — it is the dropping of identification with finite desires.</div>
+        <div class="q-source">Kaṭha Upaniṣad 2.3.14</div>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <div class="q-sanskrit">एकं सद् विप्रा बहुधा वदन्ति</div>
+        <div class="q-translation">"Truth is one; the wise speak of it in many ways." The philosophical diversity of India's schools is not contradiction — it is the same light viewed through different prisms.</div>
+        <div class="q-source">Ṛgveda 1.164.46</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-label">Section 09</div>
+    <h2 class="section-title reveal">Frequently Asked <span class="gradient-text">Questions</span></h2>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q">What is the difference between Nyāya and Western logic? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Nyāya uses a five-membered syllogism (Pañcāvayava) instead of the three-membered Aristotelian syllogism. It also adds a fourth pramāṇa — Upamāna (analogy) — not found in most Western epistemologies. Importantly, Nyāya's logic is not merely formal but teleological: it aims at the removal of false knowledge and ultimately at liberation (Apavarga), not just valid deduction. Navya-Nyāya (New Logic, c. 10th century CE) developed an extraordinarily precise logical notation that influenced even mathematical logic.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">Did Vaisheshika know about modern atoms? <span class="faq-icon">+</span></div>
+        <div class="faq-a">No — Kaṇāda's atoms (Paramāṇus) are conceptually similar to but distinct from modern atoms. His were eternal, qualitatively differentiated, and derived philosophically rather than empirically. Modern atoms are compositional (protons, neutrons, electrons) and were discovered experimentally. However, the core insight — that matter is ultimately constituted by indivisible, elementary units — is philosophically parallel. The Vaisheshika account of combinatorial build-up (atoms → dvayanuka → tryanuka) also parallels molecular chemistry conceptually.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">Is Sānkhya atheistic? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Classical Sānkhya (as in the Sānkhya Kārikā) is indeed non-theistic — it does not posit a God (Īśvara) as it holds that liberation is achieved through discriminative knowledge (Viveka) alone, and Prakriti evolves autonomously in the presence of Purusha without need of a divine creator. This makes it unique among orthodox schools. However, some later Sānkhya commentators introduced theistic elements. Yoga, its practical partner, does accept Īśvara as a special Purusha — a focus for meditation — though not as a creator god.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-q">Can Advaita and Dvaita both be correct? <span class="faq-icon">+</span></div>
+        <div class="faq-a">This is the great debate within Vedānta. Advocates of each school argue the other misinterprets the Upanishads. Swami Vivekananda's synthetic view suggests they may describe different levels of reality: at the empirical level, duality holds; at the ultimate level, non-duality is true. Sri Ramakrishna experientially confirmed both states, suggesting they are different vantage points on the same truth. The tradition itself takes a pluralist approach — multiple schools are preserved precisely because each captures something real.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Why study these philosophies today? <span class="faq-icon">+</span></div>
+        <div class="faq-a">These systems offer conceptual precision, depth of analysis, and practical wisdom unmatched in many respects. Nyāya's theory of knowledge is a rigorous epistemology ahead of its time. Vaisheshika's ontological categories provide a useful framework for analysing existence. Sānkhya's dualism anticipates the hard problem of consciousness. Vedānta's non-dual metaphysics informs modern discussions of self, identity, and consciousness. Together, they represent a complete intellectual tradition — encompassing logic, physics, psychology, ethics, and theology — that complements and challenges Western philosophical assumptions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">ॐ Indian Philosophy</div>
+        <p>A comprehensive exploration of four foundational schools of Indian thought — Nyāya, Vaisheshika, Sānkhya, and Vedānta — presented as an academic digital resource.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Schools</h5>
+        <ul>
+          <li><a href="#philosophies">Nyāya</a></li>
+          <li><a href="#philosophies">Vaisheshika</a></li>
+          <li><a href="#philosophies">Sānkhya</a></li>
+          <li><a href="#philosophies">Vedānta</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Sections</h5>
+        <ul>
+          <li><a href="#timeline">Historical Timeline</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+          <li><a href="#relevance">Modern Relevance</a></li>
+          <li><a href="#quotes">Scriptures</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="built-by">
+      <div class="built-by-title">Built By</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <h4>Anubhav Shukla</h4>
+          <div class="entry">23BEC013</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--gold),var(--saffron));">A</div>
+          <h4>Ashish Kumar Pandey</h4>
+          <div class="entry">23BEC016</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--lotus),var(--lotus-light));">A</div>
+          <h4>Ashmit Raj</h4>
+          <div class="entry">23BEC017</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--sky),var(--indigo-mid));">D</div>
+          <h4>Durgesh Kumar</h4>
+          <div class="entry">23BEC024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Foundations of Indian Philosophy · Indian Knowledge System</span>
+      <span class="dept">B.Tech Electronics &amp; Communication Engineering</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* =============================================
+   LOADER
+============================================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity 0.6s ease';
+    setTimeout(() => { loader.style.display = 'none'; }, 600);
+  }, 2200);
+});
+
+/* =============================================
+   SCROLL PROGRESS BAR
+============================================= */
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  // Back to top
+  const btn = document.getElementById('back-top');
+  if (scrollTop > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+/* =============================================
+   THEME TOGGLE
+============================================= */
+const themeBtn = document.getElementById('theme-toggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '☀ Light' : '🌙 Dark';
+});
+
+/* =============================================
+   HAMBURGER
+============================================= */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('nav-links').classList.toggle('open');
+});
+
+/* =============================================
+   SCROLL REVEAL
+============================================= */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+/* =============================================
+   PHILOSOPHY TABS
+============================================= */
+const tabs = document.querySelectorAll('.philo-tab');
+const panels = document.querySelectorAll('.philo-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById('tab-' + tab.dataset.tab);
+    if (target) target.classList.add('active');
+  });
+});
+
+/* =============================================
+   FAQ ACCORDION
+============================================= */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* =============================================
+   HERO PARTICLE CANVAS
+============================================= */
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.5;
+    this.vy = (Math.random() - 0.5) * 0.5;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '#FF6B00' : '#D4AF37';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Draw connections
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = '#D4AF37';
+        ctx.globalAlpha = (1 - dist / 100) * 0.08;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawConnections();
+  particles.forEach(p => { p.update(); p.draw(); });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* =============================================
+   SMOOTH NAV HIGHLIGHTING
+============================================= */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = '';
+    if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--gold)';
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
